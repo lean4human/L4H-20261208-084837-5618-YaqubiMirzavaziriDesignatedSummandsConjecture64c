@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Each component is a partition into positive parts and may be empty. For every part size present in a component, exactly one occurrence is designated. Different choices of occurrence give distinct marked partitions.",
+      "id": "designated-occurrences",
+      "lean_fragment": "def YaqubiMirzavaziri64c.MarkedPartition (m : ℕ) :=\n  Σ p : m.Partition, (i : p.parts.toFinset) → Fin (p.parts.count i.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The total size is the sum of all parts in the eight components.",
+      "id": "ordered-total-size",
+      "lean_fragment": "def YaqubiMirzavaziri64c.MarkedTuple (k m : ℕ) :=\n  Σ sizes : (Finset.range k).finsuppAntidiag m,\n    (i : Finset.range k) → YaqubiMirzavaziri64c.MarkedPartition (sizes.1 i.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A_8(m)$ count the ordered eight-tuples of partitions with designated summands of total size $m$.",
+      "id": "tuple-cardinality",
+      "lean_fragment": "noncomputable def YaqubiMirzavaziri64c.A (k m : ℕ) : ℕ :=\n  Nat.card (YaqubiMirzavaziri64c.MarkedTuple k m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n\\ge 0$,\n\n$$\n3^5\\mid A_8(18n+15).\n$$",
+      "id": "all-indices-mod-243",
+      "lean_fragment": "∀ n : ℕ, 3 ^ 5 ∣ YaqubiMirzavaziri64c.A 8 (18 * n + 15)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7bcdfa282a152363889a5eca18b1a47541584673",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture 6.4(c) asserts divisibility by 243 for the count of ordered marked eight-tuples at every size 18n+15.",
+      "credit": "Daniel Yaqubi and Madjid Mirzavaziri posed the conjecture in arXiv:2611.05623v1 and retained it in v2. Remark 6.6 credits Hao Xiao, whose separate Theorem 1(4) proves the congruence by Radu’s criterion. TrureTuring supplies a formal count-to-coefficient equality.",
+      "motivation": "Theorem 3.8(b) gives divisibility by 3 for A_8(9j+6). The progression 18n+15 is the subprogression j=2n+1.",
+      "statement": "Let $A_8(m)$ count the ordered eight-tuples of partitions with designated summands of total size $m$. Prove that for every integer $n\\ge 0$,\n\n$$\n3^5\\mid A_8(18n+15).\n$$",
+      "title": "Yaqubi–Mirzavaziri Conjecture 6.4(c) on divisibility for eight-tuples of partitions with designated summands"
+    },
+    "zh": {
+      "contribution": "猜想 6.4(c) 断言，对每个非负整数 n，总大小为 18n+15 的有序标记分拆八元组计数能被 243 整除。",
+      "credit": "Daniel Yaqubi 和 Madjid Mirzavaziri 在 v1 提出该猜想，v2 保留了题面并在注 6.6 中归功于 Hao Xiao。Xiao 的独立笔记定理 1(4) 用 Radu 判据证明该同余。TrureTuring 形式化了计数与系数之间的等式。",
+      "motivation": "定理 3.8(b) 给出 3 整除 A_8(9j+6) 的结论。令 j=2n+1 即得本题的子进程 18n+15。",
+      "statement": "令 $A_8(m)$ 为总大小为 $m$ 的有序标记分拆八元组的个数。证明对每个整数 $n\\ge 0$，\n\n$$\n3^5\\mid A_8(18n+15).\n$$",
+      "title": "Yaqubi–Mirzavaziri 猜想 6.4(c) 中标记分拆八元组的整除性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-084837-5618-YaqubiMirzavaziriDesignatedSummandsConjecture64c",
+  "review_scope": {
+    "boundary_cases": "The proposition includes n=0. Empty components are permitted and the first total size is 15.",
+    "correspondence": {
+      "conclusion": "The source’s A_8(18n+15) ≡ 0 modulo 3^5 is exactly 3^5 ∣ A 8 (18*n+15).",
+      "correspondence": "The fifth power of 3 is 243. The checked upstream theorem agrees with Definition 2.1 over ℤ, with the same coefficient index, exponent and Euler product. The integer cast preserves divisibility of the natural count.",
+      "definitions": "The Lean sigma type records an ordinary partition and one choice in each positive size block. The tuple type indexes its components by range k and fixes their total size. Nat.card implements the count.",
+      "hypotheses": "The source uses nonnegative progression indices, represented by ℕ. The marked parts are positive and component sizes may be zero.",
+      "reviewer": "site-review-lXUIv7vQVlgx4EQJWLoCCveMY095yEqZzwXACxuXYfI",
+      "scope": "All indices of the single progression in 6.4(c). Parts 6.4(a) and (b), the exactness claim of 6.3 and the statistic in 6.5 are separate.",
+      "source_statement": "arXiv:2611.05623v2, §6, p. 19, Conjecture 6.4(c), and Definition 2.1, p. 2. The conjecture agrees with v1."
+    },
+    "dependencies": "The frozen target imports Mathlib.Combinatorics.Enumerative.Partition.GenFun and Mathlib.SetTheory.Cardinal.Finite. The fixed upstream theorem was used in a separate local check of the generating-function interpretation.",
+    "domains": "Natural total sizes and progression indices, eight ordered unrestricted partitions into positive parts, and natural cardinality and divisibility.",
+    "nonvacuity": "A partition of 15 with one part in one component and all other components empty gives an admissible tuple. The exact first count was independently recomputed.",
+    "preparer": "site-publication-7bcdfa282a152363889a5eca18b1a47541584673",
+    "reviewer": "site-review-lXUIv7vQVlgx4EQJWLoCCveMY095yEqZzwXACxuXYfI",
+    "source_sha256": "e1d85c0c7fb990b80a3850581463c2e3c9c989c049d5400a368dbb37b6903941",
+    "target_digest": "8a4999073d9594608476b81a390673dfa809220a223c2b07e150c64d58d16b7f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Yaqubi",
+      "Madjid Mirzavaziri"
+    ],
+    "locator": "§6, Conjecture 6.4(c), printed p. 19. Definition 2.1, §2, printed p. 2.",
+    "path": "README.md",
+    "prior_credit": "Daniel Yaqubi and Madjid Mirzavaziri posed the congruence in Conjecture 6.4(c) and credit Hao Xiao in Remark 6.6. Hao Xiao proves divisibility by 243 for every n ≥ 0 in Theorem 1(4) of his note (DOI 10.5281/zenodo.24621558). Lemma 3, §3 and Table 1 reduce this congruence to 0 ≤ n ≤ 101 by Radu’s criterion at level 6. His §4 also reports that the power cannot be raised. The first coefficient A_8(15) = 277575984 is 486 modulo 729.",
+    "revision": "7bcdfa282a152363889a5eca18b1a47541584673",
+    "sha256": "e1d85c0c7fb990b80a3850581463c2e3c9c989c049d5400a368dbb37b6903941"
+  },
+  "source_digest": "e1d85c0c7fb990b80a3850581463c2e3c9c989c049d5400a368dbb37b6903941",
+  "sources": {
+    "README.md": {
+      "sha256": "e1d85c0c7fb990b80a3850581463c2e3c9c989c049d5400a368dbb37b6903941"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.Partition.GenFun\nimport Mathlib.SetTheory.Cardinal.Finite\n\n/- The marked partition and tuple definitions follow TrureTuring (Apache-2.0),\n   D5/S3/Combinatorics/Partitions/DesignatedSummands.lean at\n   83f09341cbb0bcc9a12ebf34cc5329ef751faf20. -/\n\n/-- A partition with one designated occurrence of each part size present. -/\ndef YaqubiMirzavaziri64c.MarkedPartition (m : ℕ) :=\n  Σ p : m.Partition, (i : p.parts.toFinset) → Fin (p.parts.count i.1)\n\n/-- Ordered marked partitions with total size `m`, allowing empty components. -/\ndef YaqubiMirzavaziri64c.MarkedTuple (k m : ℕ) :=\n  Σ sizes : (Finset.range k).finsuppAntidiag m,\n    (i : Finset.range k) → YaqubiMirzavaziri64c.MarkedPartition (sizes.1 i.1)\n\n/-- The natural number `A_k(m)` from Definition 2.1. -/\nnoncomputable def YaqubiMirzavaziri64c.A (k m : ℕ) : ℕ :=\n  Nat.card (YaqubiMirzavaziri64c.MarkedTuple k m)\n\n/-- arXiv:2611.05623v2, Conjecture 6.4(c). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ^ 5 ∣ YaqubiMirzavaziri64c.A 8 (18 * n + 15)\n",
+    "state": "preparing",
+    "target_digest": "8a4999073d9594608476b81a390673dfa809220a223c2b07e150c64d58d16b7f"
+  },
+  "target_id": "proposition"
+}

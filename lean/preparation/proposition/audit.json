@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty partition has a unique marking, since its indexing finset is empty.",
+      "clause": "designated-occurrences",
+      "conclusion": "The dependent sum retains the original partition and the complete family of choices.",
+      "definitions": "Nat.Partition is a partition of the indicated size into positive parts. Its parts.toFinset indexes the distinct sizes and Fin (count i) indexes occurrences of a size.",
+      "dependencies": "Mathlib Nat.Partition and multiset support and multiplicity.",
+      "hypotheses": "Size zero is allowed. For each size present, its multiplicity is positive.",
+      "nonvacuity": "Each nonempty block of equal parts has exactly as many choices as its positive multiplicity.",
+      "quantifiers": "One marking choice for each distinct part size present in a component, as in §2 above Definition 2.1.",
+      "scope_and_credit": "This is the unrestricted designated model described by Yaqubi and Mirzavaziri in §2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero at any coordinate selects the empty marked partition. Several positions can be empty simultaneously.",
+      "clause": "ordered-total-size",
+      "conclusion": "The dependent sum and function describe precisely all tuples of total size m.",
+      "definitions": "The finitely supported size vector has support inside range k and coordinate sum m. Each indexed component is a marked partition of the size at that position.",
+      "dependencies": "Mathlib finsuppAntidiag constrains support and total size.",
+      "hypotheses": "All component sizes are natural numbers, including zero.",
+      "nonvacuity": "For k=8, placing a single part of size m>0 in the first component gives a tuple of total size m.",
+      "quantifiers": "Indexed positions are ordered, and the target fixes the generic tuple length k to eight.",
+      "scope_and_credit": "Ordered unrestricted tuples are the class whose convolution defines A_k in §2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size zero all components are empty and there is one tuple.",
+      "clause": "tuple-cardinality",
+      "conclusion": "This count is A_k(m) from Definition 2.1.",
+      "definitions": "Nat.card counts the finite type of tuples. The checked upstream equality over the integers identifies it with the coefficient of F^k.",
+      "dependencies": "Mathlib Nat.card. The proof of the correspondence uses the fixed DesignatedSummands.marked_count_coeff declaration.",
+      "hypotheses": "There are finitely many size vectors and finitely many marked partitions at each fixed size.",
+      "nonvacuity": "Finiteness follows from the finite indexing sets and finite marking choices. At size 15 there are 277575984 eight-tuples.",
+      "quantifiers": "The count is defined at each total size m, and the target instantiates k=8.",
+      "scope_and_credit": "Definition 2.1 supplies the count. TrureTuring proves the generating-function correspondence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index is n=0, giving argument 15. No upper bound is imposed.",
+      "clause": "all-indices-mod-243",
+      "conclusion": "Natural-number divisibility is equivalent to zero residue modulo 243.",
+      "definitions": "The count has tuple length 8, stride 18, offset 15 and modulus 3^5=243.",
+      "dependencies": "The target uses natural arithmetic and the finite tuple count.",
+      "hypotheses": "There is no extra hypothesis on n.",
+      "nonvacuity": "The first count is positive and divisible by 243. The finite verification is used only in the written proof.",
+      "quantifiers": "The universally quantified natural n includes all nonnegative integers.",
+      "scope_and_credit": "This is Conjecture 6.4(c), proposed in v1 by Daniel Yaqubi and Madjid Mirzavaziri. Their v2 Remark 6.6 cites the independent written proof by Hao Xiao, Theorem 1(4).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7f240dedd287d7776ac6199e57db06a04393e907405b839113e9d1e329c87f9b",
+  "repository": "lean4human/L4H-20261208-084837-5618-YaqubiMirzavaziriDesignatedSummandsConjecture64c",
+  "reviewer_operation": "site-review-lXUIv7vQVlgx4EQJWLoCCveMY095yEqZzwXACxuXYfI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target preserve Conjecture 6.4(c) in both arXiv versions. The manuscript describes the same ordered marked tuples, including empty components. The checked cardinality theorem and integer-cast divisibility give the equivalence with Definition 2.1. The target preserves the fixed length eight, modulus 243, arithmetic progression 18n+15 and all nonnegative indices. Remark 6.6 in v2 points to Hao Xiao’s separate proof. Its Theorem 1(4), Lemma 3 and Table 1 cover all indices, and independent arithmetic reproduced its level-6 data and all 102 necessary finite coefficients. The exact modulus bound in Xiao §4 is additional information. The formal target and the coefficient-count correspondence were independently compiled. A Lean proof of the all-index divisibility still needs a formal reduction and certificate or another complete argument.",
+  "source_digest": "e1d85c0c7fb990b80a3850581463c2e3c9c989c049d5400a368dbb37b6903941",
+  "target_id": "proposition"
+}
