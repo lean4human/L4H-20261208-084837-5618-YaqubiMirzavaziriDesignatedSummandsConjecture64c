@@ -24,6 +24,30 @@
           "value": "定理 3.8(b) 给出八元组计数在进程 9n+6 上的模 3 整除性。该猜想将子进程 18n+15 上的整除模数提高到 243。"
         }
       },
+      "review": {
+        "boundary_cases": "The proposition includes n=0. Empty components are permitted and the first total size is 15.",
+        "correspondence": {
+          "conclusion": "The source’s A_8(18n+15) ≡ 0 modulo 3^5 is exactly 3^5 ∣ A 8 (18*n+15).",
+          "correspondence": "The fifth power of 3 is 243. The checked upstream theorem agrees with Definition 2.1 over ℤ, with the same coefficient index, exponent and Euler product. The integer cast preserves divisibility of the natural count.",
+          "definitions": "The Lean sigma type records an ordinary partition and one choice in each positive size block. The tuple type indexes its components by range k and fixes their total size. Nat.card implements the count.",
+          "hypotheses": "The source uses nonnegative progression indices, represented by ℕ. The marked parts are positive and component sizes may be zero.",
+          "reviewer": "site-review-lXUIv7vQVlgx4EQJWLoCCveMY095yEqZzwXACxuXYfI",
+          "scope": "All indices of the single progression in 6.4(c). Parts 6.4(a) and (b), the exactness claim of 6.3 and the statistic in 6.5 are separate.",
+          "source_statement": "arXiv:2611.05623v2, §6, p. 19, Conjecture 6.4(c), and Definition 2.1, p. 2. The conjecture agrees with v1."
+        },
+        "dependencies": "The frozen target imports Mathlib.Combinatorics.Enumerative.Partition.GenFun and Mathlib.SetTheory.Cardinal.Finite. The fixed upstream theorem was used in a separate local check of the generating-function interpretation.",
+        "domains": "Natural total sizes and progression indices, eight ordered unrestricted partitions into positive parts, and natural cardinality and divisibility.",
+        "evidence": {
+          "audit_sha256": "3cdf60bf3c85de37e8f3243eb7346e8fae32ef68829f2ca06bb4eb69e925c3e5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7f240dedd287d7776ac6199e57db06a04393e907405b839113e9d1e329c87f9b"
+        },
+        "nonvacuity": "A partition of 15 with one part in one component and all other components empty gives an admissible tuple. The exact first count was independently recomputed.",
+        "preparer": "site-publication-7bcdfa282a152363889a5eca18b1a47541584673",
+        "reviewer": "site-review-lXUIv7vQVlgx4EQJWLoCCveMY095yEqZzwXACxuXYfI",
+        "source_sha256": "e1d85c0c7fb990b80a3850581463c2e3c9c989c049d5400a368dbb37b6903941",
+        "target_digest": "8a4999073d9594608476b81a390673dfa809220a223c2b07e150c64d58d16b7f"
+      },
       "source": {
         "authors": [
           "Daniel Yaqubi",
@@ -35,7 +59,7 @@
         "revision": "7bcdfa282a152363889a5eca18b1a47541584673",
         "sha256": "e1d85c0c7fb990b80a3850581463c2e3c9c989c049d5400a368dbb37b6903941"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8a4999073d9594608476b81a390673dfa809220a223c2b07e150c64d58d16b7f"
     }
   }
