@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-084837-5618-YaqubiMirzavaziriDesignatedSummandsConjecture64c",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A_8(m)$ count the ordered eight-tuples of partitions with designated summands of total size $m$. Prove that for every integer $n\\ge 0$,\n\n$$\n3^5\\mid A_8(18n+15).\n$$",
+          "title": "Yaqubi–Mirzavaziri Conjecture 6.4(c) on divisibility for eight-tuples of partitions with designated summands",
+          "value": "Theorem 3.8(b) gives divisibility by 3 for the eight-tuple counts at 9n+6. The conjecture raises the modulus to 243 on the subprogression 18n+15."
+        },
+        "zh": {
+          "statement": "令 $A_8(m)$ 为总大小为 $m$ 的有序标记分拆八元组的个数。证明对每个整数 $n\\ge 0$，\n\n$$\n3^5\\mid A_8(18n+15).\n$$",
+          "title": "Yaqubi–Mirzavaziri 猜想 6.4(c) 中标记分拆八元组的整除性",
+          "value": "定理 3.8(b) 给出八元组计数在进程 9n+6 上的模 3 整除性。该猜想将子进程 18n+15 上的整除模数提高到 243。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Yaqubi",
+          "Madjid Mirzavaziri"
+        ],
+        "locator": "§6, Conjecture 6.4(c), printed p. 19. Definition 2.1, §2, printed p. 2.",
+        "path": "README.md",
+        "prior_credit": "Daniel Yaqubi and Madjid Mirzavaziri posed the congruence in Conjecture 6.4(c) and credit Hao Xiao in Remark 6.6. Hao Xiao proves divisibility by 243 for every n ≥ 0 in Theorem 1(4) of his note (DOI 10.5281/zenodo.24621558). Lemma 3, §3 and Table 1 reduce this congruence to 0 ≤ n ≤ 101 by Radu’s criterion at level 6. His §4 also reports that the power cannot be raised. The first coefficient A_8(15) = 277575984 is 486 modulo 729.",
+        "revision": "7bcdfa282a152363889a5eca18b1a47541584673",
+        "sha256": "e1d85c0c7fb990b80a3850581463c2e3c9c989c049d5400a368dbb37b6903941"
+      },
+      "state": "preparing",
+      "target_digest": "8a4999073d9594608476b81a390673dfa809220a223c2b07e150c64d58d16b7f"
+    }
+  }
 }
